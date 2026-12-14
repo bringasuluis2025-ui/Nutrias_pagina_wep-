@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Little Caesars · Sistema de Ventas</title>
+<style>
+:root{--bg:#fffaf3;--surface:#fff;--text:#1d1a17;--muted:#6b625a;--brand:#f57c00;--brand2:#ff9d2e;--dark:#17120d;--line:#eadfce;--ok:#1e8e3e;--danger:#d93025;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14100c;--surface:#1f1913;--text:#f5ede3;--muted:#b3a698;--line:#33291f;--dark:#0c0906}}
+:root[data-theme="dark"]{--bg:#14100c;--surface:#1f1913;--text:#f5ede3;--muted:#b3a698;--line:#33291f;--dark:#0c0906}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--dark);border-bottom:3px solid var(--brand)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{font-weight:900;color:var(--brand);font-size:1.15rem;letter-spacing:.3px;white-space:nowrap}
+.logo span{color:#fff}
+nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;overflow-x:auto}
+nav a{color:#f1e6d8;text-decoration:none;font-size:.92rem;font-weight:600;white-space:nowrap}
+nav a:hover{color:var(--brand2)}
+.hero{background:linear-gradient(135deg,#1b1209 0%,#3a1f05 55%,#f57c00 160%);color:#fff;padding:76px 0 84px}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}
+.tag{display:inline-block;background:var(--brand);color:#1b1209;font-weight:800;font-size:.78rem;padding:5px 12px;border-radius:99px;letter-spacing:.6px}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;margin:16px 0}
+.hero p{color:#f3e5d2;max-width:540px;font-size:1.05rem}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--brand);color:#1b1209;font-weight:800;padding:12px 22px;border-radius:10px;font-size:.98rem;text-decoration:none;font-family:inherit}
+.btn:hover{background:var(--brand2)}.btn.ghost{background:transparent;border:2px solid #fff;color:#fff;margin-left:8px}
+.btn.alt{background:var(--dark);color:#fff}.btn:disabled{opacity:.45;cursor:not-allowed}
+.pizza{font-size:9rem;text-align:center;filter:drop-shadow(0 14px 24px rgba(0,0,0,.45))}
+section{padding:64px 0}
+h2{font-size:clamp(1.6rem,3.4vw,2.2rem);margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 32px;max-width:680px}
+.grid{display:grid;gap:18px}.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card .ic{font-size:2rem}.card h3{margin:8px 0 6px;font-size:1.08rem}.card p{margin:0;color:var(--muted);font-size:.95rem}
+.alt-bg{background:var(--surface);border-block:1px solid var(--line)}
+.pos{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:start}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.item{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.item .e{font-size:2.4rem}.item b{display:block;margin-top:4px}.item small{color:var(--muted)}
+.price{color:var(--brand);font-weight:800;margin:6px 0 10px}
+.item .btn{padding:8px 14px;font-size:.88rem;width:100%}
+.cart h3{margin:0 0 12px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font-weight:800}
+.tot{display:flex;justify-content:space-between;padding:4px 0;color:var(--muted)}
+.tot.big{color:var(--text);font-size:1.25rem;font-weight:800;border-top:2px solid var(--line);margin-top:6px;padding-top:10px}
+label{display:block;font-size:.82rem;font-weight:700;margin:12px 0 4px;color:var(--muted)}
+input,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
+.empty{color:var(--muted);text-align:center;padding:18px 0}
+.msg{font-size:.85rem;margin-top:8px;min-height:1.2em}.ok{color:var(--ok)}.err{color:var(--danger)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:22px}
+.stat{background:var(--dark);color:#fff;border-radius:16px;padding:20px;border-left:6px solid var(--brand)}
+.stat small{color:#cdbfae;display:block}.stat b{font-size:1.6rem}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--dark);color:#fff;font-size:.82rem;letter-spacing:.4px}
+.ticket{font-family:ui-monospace,Consolas,monospace;background:#fff;color:#111;border:2px dashed #999;border-radius:10px;padding:16px;margin-top:14px;font-size:.85rem;white-space:pre-wrap}
+.team{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.member{text-align:center}
+.av{width:84px;height:84px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-weight:900;font-size:1.6rem;color:#1b1209;background:linear-gradient(135deg,var(--brand),var(--brand2));border:4px solid var(--dark)}
+.member h3{font-size:1rem;margin:0}
+.role{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:99px;font-size:.78rem;font-weight:800;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.role.lead{background:var(--brand);color:#1b1209;border-color:var(--brand)}
+.role.sub{background:var(--dark);color:#fff;border-color:var(--dark)}
+footer{background:var(--dark);color:#cdbfae;text-align:center;padding:30px 20px;border-top:3px solid var(--brand);font-size:.9rem}
+footer b{color:var(--brand)}
+@media(max-width:820px){.hero .wrap,.pos{grid-template-columns:1fr}.pizza{font-size:6rem}.hero{padding:48px 0}nav ul{gap:12px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><div class="logo">LITTLE <span>CAESARS</span></div>
+<ul><li><a href="#inicio">Inicio</a></li><li><a href="#sistema">Sistema</a></li><li><a href="#ventas">Punto de venta</a></li><li><a href="#reporte">Reporte</a></li><li><a href="#equipo">Equipo</a></li></ul></div></nav>
+
+<header class="hero" id="inicio"><div class="wrap">
+<div><span class="tag">SISTEMA DE VENTAS</span>
+<h1>Vende más rápido. Controla todo en un solo lugar.</h1>
+<p>Plataforma de punto de venta para sucursales Little Caesars: toma de pedidos, cálculo de IVA, cobro, ticket y reporte de ventas en tiempo real.</p>
+<p><a class="btn" href="#ventas">Probar punto de venta</a><a class="btn ghost" href="#equipo">Conoce al equipo</a></p></div>
+<div class="pizza" aria-hidden="true">🍕</div></div></header>
+
+<section id="sistema"><div class="wrap">
+<h2>¿Qué hace el sistema?</h2>
+<p class="sub">Un flujo completo desde que el cliente pide hasta que el gerente revisa el corte del día.</p>
+<div class="grid g3">
+<div class="card"><div class="ic">🧾</div><h3>Registro de pedidos</h3><p>Captura de productos por catálogo con cantidades ajustables y total actualizado al instante.</p></div>
+<div class="card"><div class="ic">💳</div><h3>Cobro flexible</h3><p>Efectivo con cálculo de cambio, tarjeta o transferencia, con validación de montos.</p></div>
+<div class="card"><div class="ic">🏷️</div><h3>Promociones</h3><p>Códigos de descuento aplicables al subtotal antes de calcular el IVA.</p></div>
+<div class="card"><div class="ic">📊</div><h3>Reporte de ventas</h3><p>Ingresos, número de ventas, ticket promedio y producto más vendido del turno.</p></div>
+<div class="card"><div class="ic">🖨️</div><h3>Ticket digital</h3><p>Comprobante con folio, fecha, detalle de productos, impuestos y forma de pago.</p></div>
+<div class="card"><div class="ic">👥</div><h3>Roles de equipo</h3><p>Organización por jefe, subjefe y trabajadores para repartir responsabilidades.</p></div>
+</div></div></section>
+
+<section class="alt-bg" id="ventas"><div class="wrap">
+<h2>Punto de venta</h2>
+<p class="sub">Demostración funcional: agrega productos, aplica el código <b>LC10</b> (10 % de descuento) y confirma la venta.</p>
+<div class="pos">
+<div class="card"><div class="menu" id="menu"></div></div>
+<div class="card cart"><h3>🛒 Pedido actual</h3><div id="lines"></div>
+<div class="tot"><span>Subtotal</span><span id="sub">$0.00</span></div>
+<div class="tot"><span>Descuento</span><span id="desc">-$0.00</span></div>
+<div class="tot"><span>IVA (16 %)</span><span id="iva">$0.00</span></div>
+<div class="tot big"><span>Total</span><span id="total">$0.00</span></div>
+<label for="code">Código de descuento</label><input id="code" placeholder="Ej. LC10" autocomplete="off">
+<label for="pay">Forma de pago</label><select id="pay"><option>Efectivo</option><option>Tarjeta</option><option>Transferencia</option></select>
+<div id="cashbox"><label for="cash">Efectivo recibido (MXN)</label><input id="cash" type="number" min="0" step="0.01" placeholder="0.00"></div>
+<div class="msg" id="msg"></div>
+<p><button class="btn" id="confirm" disabled style="width:100%">Confirmar venta</button></p>
+<button class="btn alt" id="clear" style="width:100%">Vaciar pedido</button>
+<div class="ticket" id="ticket" hidden></div></div>
+</div></div></section>
+
+<section id="reporte"><div class="wrap">
+<h2>Reporte de ventas</h2>
+<p class="sub">Resumen en vivo de las ventas confirmadas durante esta sesión.</p>
+<div class="stats">
+<div class="stat"><small>Ventas realizadas</small><b id="s1">0</b></div>
+<div class="stat"><small>Ingresos totales</small><b id="s2">$0.00</b></div>
+<div class="stat"><small>Ticket promedio</small><b id="s3">$0.00</b></div>
+<div class="stat"><small>Más vendido</small><b id="s4">—</b></div></div>
+<div class="card scroll"><table><thead><tr><th>Folio</th><th>Hora</th><th>Productos</th><th>Pago</th><th>Total</th></tr></thead><tbody id="hist"><tr><td colspan="5" class="empty">Aún no hay ventas registradas.</td></tr></tbody></table></div>
+</div></section>
+
+<section class="alt-bg" id="equipo"><div class="wrap">
+<h2>Nuestro equipo</h2>
+<p class="sub">Las personas que diseñaron y desarrollaron el sistema de ventas.</p>
+<div class="grid team" id="team"></div></div></section>
+
+<footer><b>Little Caesars</b> · Sistema de Ventas · Proyecto académico elaborado por el equipo.<br>© 2026 Todos los derechos reservados.</footer>
+
+<script>
+const PRODUCTS=[
+{id:1,n:"Hot-N-Ready Pepperoni",e:"🍕",p:89},
+{id:2,n:"Hot-N-Ready Queso",e:"🧀",p:85},
+{id:3,n:"Crazy Bread",e:"🥖",p:45},
+{id:4,n:"Crazy Sauce",e:"🥫",p:15},
+{id:5,n:"Alitas (8 pzs)",e:"🍗",p:109},
+{id:6,n:"Refresco 600 ml",e:"🥤",p:25}];
+const TEAM=[
+["Bringas Urtiz Luis Roberto","Jefe","lead"],
+["Figueroa Díaz Luis Manuel","Subjefe","sub"],
+["Delgado Montelongo Christopher","Trabajador por experiencia",""],
+["Maximiliano Parra del Castillo","Integrante",""],
+["Oliver Said Aguirre Gonzalez","Integrante",""],
+["Jaques Betancourt Juan Carlos","Integrante",""]];
+const $=id=>document.getElementById(id);
+const money=n=>"$"+n.toFixed(2);
+let cart={},sales=[],folio=1000,lastCode="";
+$("menu").innerHTML=PRODUCTS.map(p=>`<div class="item"><div class="e">${p.e}</div><b>${p.n}</b><div class="price">${money(p.p)}</div><button class="btn" data-add="${p.id}">Agregar</button></div>`).join("");
+$("team").innerHTML=TEAM.map(([n,r,c])=>{const i=n.split(" ").filter(w=>w.length>2).slice(0,2).map(w=>w[0]).join("");return `<div class="card member"><div class="av">${i}</div><h3>${n}</h3><span class="role ${c}">${r}</span></div>`}).join("");
+function calc(){let s=0;for(const id in cart){s+=cart[id]*PRODUCTS.find(p=>p.id==id).p}
+const d=$("code").value.trim().toUpperCase()==="LC10"?s*0.10:0;const base=s-d;const iva=base*0.16/1.16;
+return{s,d,iva,t:base}}
+function render(){const ids=Object.keys(cart);
+$("lines").innerHTML=ids.length?ids.map(id=>{const p=PRODUCTS.find(x=>x.id==id);return `<div class="line"><span>${p.e} ${p.n}</span><span class="qty"><button data-m="${id}">−</button>${cart[id]}<button data-a="${id}">+</button></span><b>${money(cart[id]*p.p)}</b></div>`}).join(""):`<div class="empty">Agrega productos al pedido.</div>`;
+const c=calc();$("sub").textContent=money(c.s);$("desc").textContent="-"+money(c.d);$("iva").textContent=money(c.iva)+" incl.";$("total").textContent=money(c.t);
+$("cashbox").style.display=$("pay").value==="Efectivo"?"block":"none";
+$("confirm").disabled=!ids.length;validate()}
+function validate(){const m=$("msg");const code=$("code").value.trim().toUpperCase();
+if(code&&code!==lastCode){lastCode=code}
+if(code){m.className="msg "+(code==="LC10"?"ok":"err");m.textContent=code==="LC10"?"Descuento LC10 aplicado.":"Código no válido."}else{m.textContent=""}}
+document.addEventListener("click",e=>{const t=e.target;
+if(t.dataset.add){cart[t.dataset.add]=(cart[t.dataset.add]||0)+1;render()}
+if(t.dataset.a){cart[t.dataset.a]++;render()}
+if(t.dataset.m){if(--cart[t.dataset.m]<=0)delete cart[t.dataset.m];render()}});
+$("code").addEventListener("input",render);$("pay").addEventListener("change",render);
+$("clear").onclick=()=>{cart={};$("ticket").hidden=true;render()};
+$("confirm").onclick=()=>{const c=calc(),pay=$("pay").value;let cambio=0;
+if(pay==="Efectivo"){const r=parseFloat($("cash").value);if(isNaN(r)||r<c.t){$("msg").className="msg err";$("msg").textContent="El efectivo recibido es insuficiente.";return}cambio=r-c.t}
+const items=Object.keys(cart).map(id=>{const p=PRODUCTS.find(x=>x.id==id);return{n:p.n,q:cart[id],p:p.p}});
+const sale={f:++folio,h:new Date(),items,pay,total:c.t,c,cambio};sales.unshift(sale);
+$("ticket").hidden=false;
+$("ticket").textContent=["LITTLE CAESARS","Ticket de venta #"+sale.f,sale.h.toLocaleString("es-MX"),"------------------------------",...items.map(i=>i.q+" x "+i.n+"  "+money(i.q*i.p)),"------------------------------","Subtotal: "+money(c.s),"Descuento: -"+money(c.d),"IVA incluido: "+money(c.iva),"TOTAL: "+money(c.t),"Pago: "+pay+(pay==="Efectivo"?" · Cambio: "+money(cambio):""),"","¡Gracias por su compra!"].join("\n");
+cart={};$("code").value="";$("cash").value="";render();$("msg").className="msg ok";$("msg").textContent="Venta registrada correctamente.";report()};
+function report(){const n=sales.length,tot=sales.reduce((a,s)=>a+s.total,0);const cnt={};
+sales.forEach(s=>s.items.forEach(i=>cnt[i.n]=(cnt[i.n]||0)+i.q));
+const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+$("s1").textContent=n;$("s2").textContent=money(tot);$("s3").textContent=money(n?tot/n:0);$("s4").textContent=top?top[0]:"—";
+$("hist").innerHTML=n?sales.map(s=>`<tr><td>#${s.f}</td><td>${s.h.toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"})}</td><td>${s.items.map(i=>i.q+"× "+i.n).join(", ")}</td><td>${s.pay}</td><td><b>${money(s.total)}</b></td></tr>`).join(""):`<tr><td colspan="5" class="empty">Aún no hay ventas registradas.</td></tr>`}
+render();
+</script>
+</body>
+</html>
